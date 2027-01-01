@@ -1,119 +1,133 @@
-candidates = [
-    {
-        "name": "Alex",
-        "age":21,
-        "degree":"BTech CSE",
-        "experience": 3,
-        "skills": ["Python", "SQL", "Machine Learning"],
-        "Salary":40000
-    },
-    {
-        "name": "John",
-        "age":19,
-        "degree":"BTech IT",
-        "experience": 1,
-        "skills": ["Java", "C++"],
-        "Salary":20000
-    },
-    {
-        "name": "Sarah",
-        "age":21,
-        "degree":"BTech CSE",
-        "experience": 2,
-        "skills": ["Python", "SQL"],
-        "Salary":25000
-    },
-    {
-        "name": "David",
-        "age":26,
-        "degree":"BTech IT",
-        "experience": 4,
-        "skills": ["Java", "Python"],
-        "Salary":30000
-    },
-    {
-        "name": "Arthur",
-        "age":30,
-        "degree":"BTech CSE",
-        "experience": 5,
-        "skills": ["Java", "Python","SQL"],
-        "Salary":40000
 
-    }
+candidates = [
+    {"name": "Alex", "experience": 2, "salary": 40000,
+     "skills": ["Python", "SQL"]},
+
+    {"name": "Sarah", "experience": 4, "salary": 60000,
+     "skills": ["Python", "Java"]},
+
+    {"name": "John", "experience": 1, "salary": 25000,
+     "skills": ["HTML", "CSS"]},
+
+    {"name": "David", "experience": 5, "salary": 75000,
+     "skills": ["Python", "AI"]},
+
+    {"name": "Emma", "experience": 3, "salary": 50000,
+     "skills": ["Java", "SQL"]}
 ]
 
-def display_all_candidates(candidate_list):
-    print("\n========== ALL CANDIDATES ==========")
+
+# 1. Display all candidates
+def display(candidate_list):
+    if not candidate_list:
+        print("No candidates found.")
+        return
 
     for candidate in candidate_list:
-        print(f"Name:{candidate['name']}")
-        print(f"Age:{candidate['age']}")
-        print(f"Degree:{candidate['degree']}")
-        print(f"Experience:{candidate['experience']}")
-        print(f"Skills:{candidate['skills']}")
-        print(f"Expected Monthly Salary: ₹{candidate['Salary']}")
-        print("-----------------------------------")
+        print("-------------------------")
+        print("Name:", candidate["name"])
+        print("Experience:", candidate["experience"])
+        print("Salary:", candidate["salary"])
+        print("Skills:", candidate["skills"])
 
 
-def check_eligibility(candidate):
-    if(candidate['experience']>=2 and "Python" in candidate["skills"] and candidate['Salary']<=80000):
-        return True
-    else:
-        return False
-
-def filter_candidates(candidate_list):
-    eligible_candidates = []
-    for candidate in candidate_list:
-        if check_eligibility(candidate):
-            eligible_candidates.append(candidate)
-    return eligible_candidates
-
-def calculate_average_experience(candidate_list):
-    if len(candidate_list) == 0:
+# 2. Calculate average experience
+def average_experience(candidate_list):
+    if not candidate_list:
         return 0
 
-    total_experience = 0
+    total = 0
+
     for candidate in candidate_list:
-        total_experience += candidate['experience']
+        total += candidate["experience"]
 
-    average=total_experience/len(candidate_list)
-    return average
+    return total / len(candidate_list)
 
-def display_result(candidate_list):
-    eligible_candidates = filter_candidates(candidate_list)
-    print("\n========== ELIGIBLE CANDIDATES ==========")
-    if len(eligible_candidates) == 0:
-        print("No candidates eligible")
-    else:
-        for candidates in eligible_candidates:
-            print(f"Name:{candidates['name']}")
-            print(f"Age:{candidates['age']}")
-            print(f"Degree:{candidates['degree']}")
-            print(f"Experience:{candidates['experience']}")
-            print(f"Skills:{candidates['skills']}")
-            print(f"Expected Monthly Salary: {candidates['Salary']}")
-            print("-----------------------------------")
-        print(f"Total Eligible Candidates: {len(eligible_candidates)}")
-        average=calculate_average_experience(eligible_candidates)
-        print(f"Average Experience: {average:.2f} years")
 
-def search_candidates(candidate_list,search_name):
+# 3. Find most experienced candidate
+def filter_most_experience(candidate_list):
+    if not candidate_list:
+        return None
+
+    most_experience = candidate_list[0]
+
     for candidate in candidate_list:
-        if candidate['name'].lower() == search_name.lower():
-            return candidate
-    return None
-display_all_candidates(candidates)
-display_result(candidates)
+        if candidate["experience"] > most_experience["experience"]:
+            most_experience = candidate
 
-# Search candidate
-search_name = input("\nEnter candidate name: ")
+    return most_experience
 
-result = search_candidates(candidates, search_name)
 
-if result is not None:
-    print("\nCandidate Found...")
-    print(f"Name: {result['name']}")
-    print(f"Degree: {result['degree']}")
-    print(f"Experience: {result['experience']} years")
-else:
-    print("Candidate not found.")
+# 4. Filter candidates by skill
+def filter_skills(candidate_list):
+    python_skills = []
+
+    for candidate in candidate_list:
+        if "Python" in candidate["skills"]:
+            python_skills.append(candidate)
+
+    return python_skills
+
+
+# 5. Filter candidates by salary range
+def filter_salary(candidate_list):
+    salary_list = []
+
+    for candidate in candidate_list:
+        if 30000 <= candidate["salary"] <= 60000:
+            salary_list.append(candidate)
+
+    return salary_list
+
+
+# Main menu
+def main():
+
+    while True:
+
+        print("\n===== CANDIDATE ANALYTICS =====")
+        print("1. Display all candidates")
+        print("2. Calculate average experience")
+        print("3. Find most experienced candidate")
+        print("4. Filter candidates by skill")
+        print("5. Display candidates within salary range")
+        print("6. Exit")
+
+        choice = input("Enter your choice: ")
+
+        if choice == "1":
+            display(candidates)
+
+        elif choice == "2":
+            result = average_experience(candidates)
+            print("Average experience:", result, "years")
+
+        elif choice == "3":
+            result = filter_most_experience(candidates)
+
+            if result:
+                print("Most experienced candidate:", result["name"])
+                print("Experience:", result["experience"], "years")
+            else:
+                print("No candidates found.")
+
+        elif choice == "4":
+            result = filter_skills(candidates)
+            print("Candidates with Python skills:")
+            display(result)
+
+        elif choice == "5":
+            result = filter_salary(candidates)
+            print("Candidates within salary range:")
+            display(result)
+
+        elif choice == "6":
+            print("Exiting Candidate Analytics...")
+            break
+
+        else:
+            print("Invalid choice! Try again.")
+
+
+if __name__ == "__main__":
+    main()
